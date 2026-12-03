@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>MaxDoom 001</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <!-- Local only: no CDN, no remote fonts, no network requests at runtime. -->
+  <script src="js/preload.js"></script>
+  <script src="data/manifest.js"></script>
+  <script src="js/remote.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <canvas id="doom" width="960" height="720" tabindex="0" aria-label="Doom game screen"></canvas>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="logo">MAX<span>DOOM</span><small>001</small></div>
+    <div class="bar"><div id="bar"></div></div>
+    <div id="status">Loading local game data&hellip; 0%</div>
+    <div class="note">Freedoom Phase 1 &middot; PrBoom (GPLv2) &middot; fully offline</div>
+  </div>
+
+  <div id="hint" class="hint">
+    <b>Arrows</b> move / turn &nbsp; <b>OK</b> fire &nbsp; <b>Red</b> fire &nbsp;
+    <b>CH +/-</b> strafe &nbsp; <b>Green</b> use &nbsp; <b>Yellow</b> run &nbsp; <b>Blue</b> map &nbsp;
+    <b>Back</b> menu &nbsp; <b>Info</b> help
+  </div>
+
+  <div id="help" class="help" aria-hidden="true">
+    <div class="help-card">
+      <h1>MAX DOOM 001 &mdash; CONTROLS</h1>
+      <table>
+        <tr><th>Remote</th><th>In game</th><th>In menus</th></tr>
+        <tr><td>Up / Down</td><td>Move forward / back</td><td>Navigate</td></tr>
+        <tr><td>Left / Right</td><td>Turn left / right</td><td>Navigate</td></tr>
+        <tr><td>OK / Enter</td><td>Fire</td><td>Select</td></tr>
+        <tr><td>Red</td><td>Fire</td><td>&mdash;</td></tr>
+        <tr><td>Green</td><td>Use / open</td><td>&mdash;</td></tr>
+        <tr><td>Yellow</td><td>Run</td><td>&mdash;</td></tr>
+        <tr><td>Blue</td><td>Automap</td><td>&mdash;</td></tr>
+        <tr><td>Channel Up / Down</td><td>Strafe right / left</td><td>&mdash;</td></tr>
+        <tr><td>Rewind / Fast Forward</td><td>Strafe left / right</td><td>&mdash;</td></tr>
+        <tr><td>Play/Pause</td><td>Use / open</td><td>Back</td></tr>
+        <tr><td>Back (short)</td><td>Pause menu</td><td>Back</td></tr>
+        <tr><td>Back (hold ~1.5s)</td><td colspan="2">Exit app</td></tr>
+        <tr><td>Exit</td><td colspan="2">Exit app</td></tr>
+        <tr><td>Tools</td><td>Automap</td><td>&mdash;</td></tr>
+        <tr><td>Info / Guide</td><td colspan="2">Show / hide this help</td></tr>
+      </table>
+      <p class="help-foot">Press <b>Info</b>, <b>Guide</b> or <b>Back</b> to close.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="error" class="error hidden" role="alert">
+    <div class="error-card">
+      <h1>MAX DOOM 001 could not start</h1>
+      <pre id="error-text"></pre>
+      <p>This build is fully offline. No network access is required or attempted.</p>
+      <button id="reload" type="button">Reload</button>
+    </div>
+  </div>
+
+  <noscript>This application requires JavaScript.</noscript>
+</body>
+</html>

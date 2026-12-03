@@ -1,0 +1,302 @@
+/* MaxDoom 001 - local, offline Tizen TV shell */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+  color: #e8e8e8;
+  font-family: "Courier New", Courier, monospace;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: none;
+}
+
+canvas#doom {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  background: #000;
+  outline: none;
+  pointer-events: auto;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* ---------- loading ---------- */
+
+#loader {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  width: min(86vw, 760px);
+  transform: translate(-50%, -50%);
+  text-align: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logo {
+  font-size: clamp(40px, 8vw, 92px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: 0.06em;
+  color: #f3b22b;
+  text-shadow: 0 0 18px #a33a00, 5px 5px 0 #641b00;
+}
+
+.logo span {
+  color: #d43a18;
+}
+
+.logo small {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(18px, 3vw, 32px);
+  letter-spacing: 0.6em;
+  color: #f3b22b;
+}
+
+.bar {
+  width: 100%;
+  height: 14px;
+  margin: 34px 0 16px;
+  border: 2px solid #f3b22b;
+  background: #1b0d00;
+  box-shadow: 0 0 14px #a33a00;
+}
+
+#bar {
+  width: 0%;
+  height: 100%;
+  background: #f3b22b;
+  transition: width 0.12s linear;
+}
+
+#status {
+  font-size: clamp(14px, 2vw, 20px);
+  letter-spacing: 0.08em;
+  color: #f3b22b;
+}
+
+.note {
+  margin-top: 18px;
+  font-size: clamp(11px, 1.4vw, 15px);
+  color: #8d7c61;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- transient controls hint ---------- */
+
+.hint {
+  position: absolute;
+  z-index: 15;
+  left: 50%;
+  bottom: 3vh;
+  max-width: 94vw;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border: 1px solid rgba(243, 178, 43, 0.55);
+  background: rgba(0, 0, 0, 0.78);
+  color: #f3b22b;
+  font-size: clamp(11px, 1.45vw, 17px);
+  line-height: 1.7;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.hint.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hint b {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- help overlay ---------- */
+
+.help {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.help.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.help-card {
+  width: min(92vw, 1040px);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px 28px;
+  border: 2px solid #f3b22b;
+  background: #0b0703;
+  box-shadow: 0 0 40px rgba(180, 70, 0, 0.55);
+}
+
+.help-card h1 {
+  margin: 0 0 16px;
+  color: #f3b22b;
+  font-size: clamp(18px, 2.4vw, 30px);
+  letter-spacing: 0.08em;
+}
+
+.help-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(12px, 1.55vw, 19px);
+}
+
+.help-card th,
+.help-card td {
+  padding: 5px 10px;
+  border-bottom: 1px solid #352515;
+  text-align: left;
+}
+
+.help-card th {
+  color: #f3b22b;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+}
+
+.help-card td {
+  color: #e8e8e8;
+}
+
+.help-foot {
+  margin: 16px 0 0;
+  color: #b9a68b;
+  font-size: clamp(12px, 1.5vw, 17px);
+}
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: absolute;
+  z-index: 40;
+  left: 50%;
+  top: 6vh;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 10px 18px;
+  border: 1px solid #f3b22b;
+  background: rgba(0, 0, 0, 0.9);
+  color: #f3b22b;
+  font-size: clamp(12px, 1.5vw, 18px);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- fatal error ---------- */
+
+.error {
+  position: absolute;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.error.hidden {
+  display: none;
+}
+
+.error-card {
+  width: min(90vw, 900px);
+  padding: 28px;
+  border: 2px solid #d43a18;
+  background: #120402;
+}
+
+.error-card h1 {
+  margin: 0 0 16px;
+  color: #d43a18;
+  font-size: clamp(20px, 3vw, 34px);
+}
+
+.error-card pre {
+  max-height: 40vh;
+  overflow: auto;
+  padding: 12px;
+  background: #050505;
+  color: #ffb4a2;
+  font-size: clamp(11px, 1.35vw, 15px);
+  white-space: pre-wrap;
+}
+
+.error-card p {
+  color: #b9a68b;
+  font-size: clamp(12px, 1.4vw, 16px);
+}
+
+.error-card button {
+  padding: 10px 26px;
+  border: 1px solid #d43a18;
+  background: #000;
+  color: #d43a18;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.error-card button:hover {
+  background: #d43a18;
+  color: #000;
+}
+
+noscript {
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  padding: 40px;
+  background: #000;
+  color: #f3b22b;
+  font-size: 20px;
+}
+
+/* Tizen TV is always full screen; keep a sane fallback for small test windows. */
+@media (max-width: 700px) {
+  .hint {
+    white-space: normal;
+  }
+}

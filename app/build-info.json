@@ -1,0 +1,35 @@
+{
+  "package": "MaxDoom001",
+  "applicationId": "MaxDoom001.MaxDoom001",
+  "version": "1.0.3",
+  "profile": "tv-samsung",
+  "requiredVersion": "6.0",
+  "unsigned": true,
+  "offline": true,
+  "engine": {
+    "name": "PrBoom",
+    "version": "2.5.0",
+    "wrapper": "UstymUkhman/webDOOM",
+    "commit": "d859ca74907f8306c4f17a22e1d38980ea864ecc",
+    "license": "GPL-2.0",
+    "wasmSha256": "15c091eac095a96ef5c732d56a8056db22793dc859646ab600a54d834c261dac"
+  },
+  "iwad": {
+    "name": "Freedoom: Phase 1",
+    "version": "0.13.0",
+    "file": "freedoom1.wad",
+    "sha256": "7323bcc168c5a45ff10749b339960e98314740a734c30d4b9f3337001f9e703d",
+    "license": "BSD-3-Clause"
+  },
+  "data": {
+    "bytes": 30487124,
+    "sha256": "87541acab7aab0f746ec064ffad9e9dbd12463df2a45dc5d0759d196b623ec4a",
+    "chunks": 8,
+    "chunkBytes": 4194304
+  },
+  "notes": [
+    "No id Software shareware or commercial WAD is bundled.",
+    "The WGT is unsigned and cannot be installed on a TV until signed.",
+    "Music is not decoded by the bundled Emscripten SDL_mixer; Freedoom SFX are bundled."
+  ]
+}

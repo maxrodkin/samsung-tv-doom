@@ -1,0 +1,39 @@
+0 verbose cli /home/user/.local/opt/node-v24.11.1-linux-arm64/bin/node /home/user/.local/opt/node-v24.11.1-linux-arm64/bin/npm
+1 info using npm@11.6.2
+2 info using node@v24.11.1
+3 silly config load:file:/home/user/.local/opt/node-v24.11.1-linux-arm64/lib/node_modules/npm/npmrc
+4 silly config load:file:/home/user/samsung-tv-doom/tools/.npmrc
+5 silly config load:file:/home/user/.npmrc
+6 silly config load:file:/home/user/.local/opt/node-v24.11.1-linux-arm64/etc/npmrc
+7 verbose title npm install playwright-core
+8 verbose argv "install" "--no-save" "--cache" "/home/user/samsung-tv-doom/tools/.npm-cache" "playwright-core"
+9 verbose logfile logs-max:10 dir:/home/user/samsung-tv-doom/tools/.npm-cache/_logs/2026-12-02T17_19_33_085Z-
+10 verbose logfile /home/user/samsung-tv-doom/tools/.npm-cache/_logs/2026-12-02T17_19_33_085Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:2192048128 maxSize:548012032 maxEntrySize:274006016
+13 silly idealTree buildDeps
+14 silly fetch manifest playwright-core@*
+15 silly packumentCache full:https://registry.npmjs.org/playwright-core cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/npm 364ms
+17 http fetch GET 200 https://registry.npmjs.org/playwright-core 1226ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/playwright-core set size:undefined disposed:false
+19 silly placeDep ROOT playwright-core@1.65.2 OK for: tools@1.0.0 want: *
+20 silly reify moves {}
+21 silly audit bulk request { 'playwright-core': [ '1.65.2' ] }
+22 http cache playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz 1ms (cache hit)
+23 silly tarball no local data for playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz. Extracting by manifest.
+24 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 208ms
+25 silly audit report {}
+26 http fetch GET 200 https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz 723ms (cache miss)
+27 silly ADD node_modules/playwright-core
+28 verbose cwd /home/user/samsung-tv-doom/tools
+29 verbose os Linux 6.12.47+rpt-rpi-v8
+30 verbose node v24.11.1
+31 verbose npm  v11.6.2
+32 notice
+32 notice New minor version of npm available! 11.6.2 -> 11.21.3
+32 notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+32 notice To update run: npm install -g npm@11.21.3
+32 notice  { force: true, Symbol(proc-log.meta): true }
+33 verbose exit 0
+34 info ok

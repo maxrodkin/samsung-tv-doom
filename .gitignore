@@ -1,0 +1,8 @@
+third_party/
+build/
+node_modules/
+*.p12
+*.pem
+*.key
+.env*
+__pycache__/
